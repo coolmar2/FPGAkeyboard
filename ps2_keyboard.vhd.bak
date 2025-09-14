@@ -1,0 +1,35 @@
+entity ps2_keyboard is
+port(rst : in bit;
+ps2c : in bit;
+ps2d : in bit;
+key_code : out bit_vector(7 downto 0);
+break : out bit; -- 1 if brake, 0 if make
+data_ready : out bit);
+end ps2_keyboard;
+architecture behavioral of ps2_keyboard is
+begin
+shift: process(rst, ps2c)
+variable clk_count : natural;
+variable data_reg1, data_reg2 : bit_vector(10 downto 0);
+begin
+if(rst='0') then
+-- initialize signals and variables
+elsif(______________) then -- falling edge of ps2c
+data_reg2 := _____; -- shift to the right
+data_reg1 := ps2d & data_reg1(10 downto 1); -- shift ps2d in
+if(clk_count = 10) then
+if((data_reg2(8 downto 1) = X”F0”) then -- break code
+key_code <= data_reg1(8 downto 1); -- grab a byte
+break <= ____;
+data_ready <= ____;
+elsif(data_reg1(8 downto 1) /= ____) then -- make code
+-- assignments ...
+end if;
+clk_count := ____; -- clear counter
+else
+-- increment counter
+-- other assignments
+end if;
+end if;
+end process shift;
+end behavioral;

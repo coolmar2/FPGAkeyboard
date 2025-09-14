@@ -1,0 +1,1131 @@
+TimeQuest Timing Analyzer report for ps2_keyboard
+Tue Sep 24 09:36:10 2024
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'ps2c'
+ 12. Slow Model Hold: 'ps2c'
+ 13. Slow Model Minimum Pulse Width: 'ps2c'
+ 14. Setup Times
+ 15. Hold Times
+ 16. Clock to Output Times
+ 17. Minimum Clock to Output Times
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width Summary
+ 23. Fast Model Setup: 'ps2c'
+ 24. Fast Model Hold: 'ps2c'
+ 25. Fast Model Minimum Pulse Width: 'ps2c'
+ 26. Setup Times
+ 27. Hold Times
+ 28. Clock to Output Times
+ 29. Minimum Clock to Output Times
+ 30. Multicorner Timing Analysis Summary
+ 31. Setup Times
+ 32. Hold Times
+ 33. Clock to Output Times
+ 34. Minimum Clock to Output Times
+ 35. Setup Transfers
+ 36. Hold Transfers
+ 37. Report TCCS
+ 38. Report RSKM
+ 39. Unconstrained Paths
+ 40. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                       ;
++--------------------+--------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version ;
+; Revision Name      ; ps2_keyboard                                                       ;
+; Device Family      ; Cyclone II                                                         ;
+; Device Name        ; EP2C20F484C7                                                       ;
+; Timing Models      ; Final                                                              ;
+; Delay Model        ; Combined                                                           ;
+; Rise/Fall Delays   ; Unavailable                                                        ;
++--------------------+--------------------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-20        ;   0.0%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                           ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets  ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------+
+; ps2c       ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { ps2c } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 219.78 MHz ; 219.78 MHz      ; ps2c       ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; ps2c  ; -3.550 ; -106.310      ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; ps2c  ; 0.445 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; ps2c  ; -1.469 ; -76.011               ;
++-------+--------+-----------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'ps2c'                                                                                                   ;
++--------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node            ; To Node              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+; -3.550 ; \shift:clk_count[25] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.593      ;
+; -3.550 ; \shift:clk_count[25] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.593      ;
+; -3.550 ; \shift:clk_count[25] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.593      ;
+; -3.550 ; \shift:clk_count[25] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.593      ;
+; -3.550 ; \shift:clk_count[25] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.593      ;
+; -3.550 ; \shift:clk_count[25] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.593      ;
+; -3.440 ; \shift:clk_count[23] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.483      ;
+; -3.440 ; \shift:clk_count[23] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.483      ;
+; -3.440 ; \shift:clk_count[23] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.483      ;
+; -3.440 ; \shift:clk_count[23] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.483      ;
+; -3.440 ; \shift:clk_count[23] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.483      ;
+; -3.440 ; \shift:clk_count[23] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.483      ;
+; -3.422 ; \shift:clk_count[26] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.465      ;
+; -3.422 ; \shift:clk_count[26] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.465      ;
+; -3.422 ; \shift:clk_count[26] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.465      ;
+; -3.422 ; \shift:clk_count[26] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.465      ;
+; -3.422 ; \shift:clk_count[26] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.465      ;
+; -3.422 ; \shift:clk_count[26] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.465      ;
+; -3.380 ; \shift:clk_count[1]  ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 1.000        ; 0.006      ; 4.424      ;
+; -3.351 ; \shift:clk_count[25] ; break~reg0           ; ps2c         ; ps2c        ; 1.000        ; -0.006     ; 4.383      ;
+; -3.346 ; \shift:data_reg2[9]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.382      ;
+; -3.346 ; \shift:data_reg2[9]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.382      ;
+; -3.346 ; \shift:data_reg2[9]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.382      ;
+; -3.346 ; \shift:data_reg2[9]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.382      ;
+; -3.346 ; \shift:data_reg2[9]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.382      ;
+; -3.346 ; \shift:data_reg2[9]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.382      ;
+; -3.335 ; \shift:clk_count[25] ; key_code[5]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.372      ;
+; -3.335 ; \shift:clk_count[25] ; key_code[6]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.372      ;
+; -3.316 ; \shift:clk_count[1]  ; \shift:clk_count[16] ; ps2c         ; ps2c        ; 1.000        ; -0.009     ; 4.345      ;
+; -3.300 ; \shift:clk_count[1]  ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 1.000        ; 0.006      ; 4.344      ;
+; -3.289 ; \shift:data_reg2[6]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.325      ;
+; -3.289 ; \shift:data_reg2[6]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.325      ;
+; -3.289 ; \shift:data_reg2[6]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.325      ;
+; -3.289 ; \shift:data_reg2[6]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.325      ;
+; -3.289 ; \shift:data_reg2[6]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.325      ;
+; -3.289 ; \shift:data_reg2[6]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.002     ; 4.325      ;
+; -3.279 ; \shift:data_reg1[9]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.316      ;
+; -3.279 ; \shift:data_reg1[9]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.316      ;
+; -3.279 ; \shift:data_reg1[9]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.316      ;
+; -3.279 ; \shift:data_reg1[9]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.316      ;
+; -3.279 ; \shift:data_reg1[9]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.316      ;
+; -3.279 ; \shift:data_reg1[9]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.316      ;
+; -3.276 ; \shift:clk_count[12] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.020      ; 4.334      ;
+; -3.276 ; \shift:clk_count[12] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.020      ; 4.334      ;
+; -3.276 ; \shift:clk_count[12] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.020      ; 4.334      ;
+; -3.276 ; \shift:clk_count[12] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.020      ; 4.334      ;
+; -3.276 ; \shift:clk_count[12] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.020      ; 4.334      ;
+; -3.276 ; \shift:clk_count[12] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.020      ; 4.334      ;
+; -3.257 ; \shift:data_reg1[7]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.294      ;
+; -3.257 ; \shift:data_reg1[7]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.294      ;
+; -3.257 ; \shift:data_reg1[7]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.294      ;
+; -3.257 ; \shift:data_reg1[7]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.294      ;
+; -3.257 ; \shift:data_reg1[7]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.294      ;
+; -3.257 ; \shift:data_reg1[7]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.294      ;
+; -3.256 ; \shift:clk_count[20] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.299      ;
+; -3.256 ; \shift:clk_count[20] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.299      ;
+; -3.256 ; \shift:clk_count[20] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.299      ;
+; -3.256 ; \shift:clk_count[20] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.299      ;
+; -3.256 ; \shift:clk_count[20] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.299      ;
+; -3.256 ; \shift:clk_count[20] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.299      ;
+; -3.241 ; \shift:clk_count[23] ; break~reg0           ; ps2c         ; ps2c        ; 1.000        ; -0.006     ; 4.273      ;
+; -3.235 ; \shift:clk_count[1]  ; \shift:clk_count[15] ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 4.273      ;
+; -3.226 ; \shift:clk_count[0]  ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 1.000        ; 0.015      ; 4.279      ;
+; -3.225 ; \shift:clk_count[23] ; key_code[5]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.262      ;
+; -3.225 ; \shift:clk_count[23] ; key_code[6]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.262      ;
+; -3.223 ; \shift:clk_count[26] ; break~reg0           ; ps2c         ; ps2c        ; 1.000        ; -0.006     ; 4.255      ;
+; -3.220 ; \shift:clk_count[1]  ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 1.000        ; 0.006      ; 4.264      ;
+; -3.219 ; \shift:clk_count[3]  ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 1.000        ; 0.006      ; 4.263      ;
+; -3.207 ; \shift:clk_count[26] ; key_code[5]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.244      ;
+; -3.207 ; \shift:clk_count[26] ; key_code[6]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.244      ;
+; -3.192 ; \shift:data_reg1[5]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.229      ;
+; -3.192 ; \shift:data_reg1[5]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.229      ;
+; -3.192 ; \shift:data_reg1[5]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.229      ;
+; -3.192 ; \shift:data_reg1[5]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.229      ;
+; -3.192 ; \shift:data_reg1[5]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.229      ;
+; -3.192 ; \shift:data_reg1[5]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.229      ;
+; -3.167 ; \shift:clk_count[18] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.210      ;
+; -3.167 ; \shift:clk_count[18] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.210      ;
+; -3.167 ; \shift:clk_count[18] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.210      ;
+; -3.167 ; \shift:clk_count[18] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.210      ;
+; -3.167 ; \shift:clk_count[18] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.210      ;
+; -3.167 ; \shift:clk_count[18] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.210      ;
+; -3.162 ; \shift:clk_count[0]  ; \shift:clk_count[16] ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 4.200      ;
+; -3.157 ; \shift:data_reg1[3]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.194      ;
+; -3.157 ; \shift:data_reg1[3]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.194      ;
+; -3.157 ; \shift:data_reg1[3]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.194      ;
+; -3.157 ; \shift:data_reg1[3]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.194      ;
+; -3.157 ; \shift:data_reg1[3]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.194      ;
+; -3.157 ; \shift:data_reg1[3]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 4.194      ;
+; -3.155 ; \shift:clk_count[3]  ; \shift:clk_count[16] ; ps2c         ; ps2c        ; 1.000        ; -0.009     ; 4.184      ;
+; -3.149 ; \shift:clk_count[24] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.192      ;
+; -3.149 ; \shift:clk_count[24] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.192      ;
+; -3.149 ; \shift:clk_count[24] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.192      ;
+; -3.149 ; \shift:clk_count[24] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.192      ;
+; -3.149 ; \shift:clk_count[24] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.192      ;
+; -3.149 ; \shift:clk_count[24] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.192      ;
+; -3.146 ; \shift:clk_count[0]  ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 1.000        ; 0.015      ; 4.199      ;
+; -3.140 ; \shift:clk_count[1]  ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 1.000        ; 0.006      ; 4.184      ;
+; -3.139 ; \shift:clk_count[3]  ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 1.000        ; 0.006      ; 4.183      ;
+; -3.137 ; \shift:clk_count[22] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.005      ; 4.180      ;
++--------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'ps2c'                                                                                                   ;
++-------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node            ; To Node              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+; 0.445 ; break~reg0           ; break~reg0           ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; data_ready~reg0      ; data_ready~reg0      ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.731      ;
+; 0.619 ; \shift:data_reg2[10] ; \shift:data_reg2[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.905      ;
+; 0.622 ; \shift:data_reg2[6]  ; \shift:data_reg2[5]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.908      ;
+; 0.623 ; \shift:data_reg1[10] ; \shift:data_reg1[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.909      ;
+; 0.629 ; \shift:clk_count[30] ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.915      ;
+; 0.629 ; \shift:data_reg1[3]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.001     ; 0.914      ;
+; 0.630 ; \shift:data_reg1[9]  ; \shift:data_reg1[8]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.916      ;
+; 0.631 ; \shift:data_reg1[9]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.001     ; 0.916      ;
+; 0.632 ; \shift:data_reg1[3]  ; \shift:data_reg1[2]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.918      ;
+; 0.634 ; \shift:data_reg1[8]  ; \shift:data_reg1[7]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.920      ;
+; 0.635 ; \shift:data_reg2[8]  ; \shift:data_reg2[7]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.921      ;
+; 0.637 ; \shift:data_reg2[9]  ; \shift:data_reg2[8]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.923      ;
+; 0.639 ; \shift:data_reg1[7]  ; \shift:data_reg1[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.925      ;
+; 0.640 ; \shift:data_reg1[2]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.001     ; 0.925      ;
+; 0.641 ; \shift:data_reg1[2]  ; \shift:data_reg1[1]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.927      ;
+; 0.641 ; \shift:data_reg2[5]  ; \shift:data_reg2[4]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.927      ;
+; 0.767 ; \shift:data_reg2[4]  ; \shift:data_reg2[3]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.053      ;
+; 0.768 ; \shift:data_reg1[4]  ; \shift:data_reg1[3]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.054      ;
+; 0.769 ; \shift:data_reg1[4]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.001     ; 1.054      ;
+; 0.770 ; \shift:data_reg1[0]  ; \shift:data_reg2[10] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.056      ;
+; 0.774 ; \shift:data_reg2[7]  ; \shift:data_reg2[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.060      ;
+; 0.780 ; \shift:data_reg1[6]  ; \shift:data_reg1[5]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.066      ;
+; 0.783 ; \shift:data_reg1[5]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.001     ; 1.068      ;
+; 0.785 ; \shift:data_reg1[5]  ; \shift:data_reg1[4]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.071      ;
+; 0.785 ; \shift:data_reg1[6]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.001     ; 1.070      ;
+; 0.867 ; \shift:data_reg1[7]  ; key_code[5]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.007     ; 1.146      ;
+; 0.962 ; \shift:data_reg1[8]  ; key_code[6]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.007     ; 1.241      ;
+; 0.968 ; \shift:clk_count[6]  ; \shift:clk_count[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.254      ;
+; 0.972 ; \shift:clk_count[24] ; \shift:clk_count[24] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.258      ;
+; 0.972 ; \shift:clk_count[26] ; \shift:clk_count[26] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.258      ;
+; 0.976 ; \shift:clk_count[8]  ; \shift:clk_count[8]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.262      ;
+; 0.976 ; \shift:clk_count[17] ; \shift:clk_count[17] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.262      ;
+; 0.977 ; \shift:clk_count[12] ; \shift:clk_count[12] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; \shift:clk_count[13] ; \shift:clk_count[13] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; \shift:clk_count[14] ; \shift:clk_count[14] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; \shift:clk_count[10] ; \shift:clk_count[10] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; \shift:clk_count[19] ; \shift:clk_count[19] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; \shift:clk_count[22] ; \shift:clk_count[22] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; \shift:clk_count[28] ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; \shift:clk_count[29] ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.263      ;
+; 0.992 ; \shift:data_reg2[3]  ; \shift:data_reg2[2]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.278      ;
+; 1.015 ; \shift:clk_count[7]  ; \shift:clk_count[7]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.301      ;
+; 1.015 ; \shift:clk_count[23] ; \shift:clk_count[23] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.301      ;
+; 1.016 ; \shift:clk_count[4]  ; \shift:clk_count[4]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[5]  ; \shift:clk_count[5]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[11] ; \shift:clk_count[11] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[9]  ; \shift:clk_count[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[2]  ; \shift:clk_count[2]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[18] ; \shift:clk_count[18] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[20] ; \shift:clk_count[20] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[21] ; \shift:clk_count[21] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[25] ; \shift:clk_count[25] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; \shift:clk_count[27] ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.302      ;
+; 1.170 ; \shift:data_reg1[1]  ; \shift:data_reg1[0]  ; ps2c         ; ps2c        ; 0.000        ; 0.001      ; 1.457      ;
+; 1.404 ; \shift:clk_count[24] ; \shift:clk_count[25] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.690      ;
+; 1.404 ; \shift:clk_count[26] ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.690      ;
+; 1.408 ; \shift:clk_count[8]  ; \shift:clk_count[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.694      ;
+; 1.408 ; \shift:clk_count[17] ; \shift:clk_count[18] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.694      ;
+; 1.409 ; \shift:clk_count[29] ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.695      ;
+; 1.409 ; \shift:clk_count[12] ; \shift:clk_count[13] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.695      ;
+; 1.409 ; \shift:clk_count[13] ; \shift:clk_count[14] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.695      ;
+; 1.409 ; \shift:clk_count[28] ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.695      ;
+; 1.409 ; \shift:clk_count[10] ; \shift:clk_count[11] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.695      ;
+; 1.409 ; \shift:clk_count[19] ; \shift:clk_count[20] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.695      ;
+; 1.448 ; \shift:clk_count[23] ; \shift:clk_count[24] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.734      ;
+; 1.448 ; \shift:clk_count[7]  ; \shift:clk_count[8]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.734      ;
+; 1.449 ; \shift:clk_count[5]  ; \shift:clk_count[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.449 ; \shift:clk_count[25] ; \shift:clk_count[26] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.449 ; \shift:clk_count[11] ; \shift:clk_count[12] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.449 ; \shift:clk_count[9]  ; \shift:clk_count[10] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.449 ; \shift:clk_count[18] ; \shift:clk_count[19] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.449 ; \shift:clk_count[21] ; \shift:clk_count[22] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.449 ; \shift:clk_count[27] ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.449 ; \shift:clk_count[4]  ; \shift:clk_count[5]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.449 ; \shift:clk_count[20] ; \shift:clk_count[21] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.735      ;
+; 1.479 ; \shift:clk_count[1]  ; \shift:clk_count[1]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.765      ;
+; 1.484 ; \shift:clk_count[0]  ; \shift:clk_count[2]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.770      ;
+; 1.484 ; \shift:clk_count[24] ; \shift:clk_count[26] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.770      ;
+; 1.484 ; \shift:clk_count[26] ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.770      ;
+; 1.488 ; \shift:clk_count[8]  ; \shift:clk_count[10] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.774      ;
+; 1.488 ; \shift:clk_count[17] ; \shift:clk_count[19] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.774      ;
+; 1.489 ; \shift:clk_count[28] ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.775      ;
+; 1.489 ; \shift:clk_count[12] ; \shift:clk_count[14] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.775      ;
+; 1.489 ; \shift:clk_count[10] ; \shift:clk_count[12] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.775      ;
+; 1.489 ; \shift:clk_count[19] ; \shift:clk_count[21] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.775      ;
+; 1.496 ; \shift:clk_count[0]  ; \shift:clk_count[1]  ; ps2c         ; ps2c        ; 0.000        ; 0.009      ; 1.791      ;
+; 1.501 ; \shift:clk_count[6]  ; \shift:clk_count[7]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.787      ;
+; 1.510 ; \shift:clk_count[22] ; \shift:clk_count[23] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.796      ;
+; 1.528 ; \shift:clk_count[23] ; \shift:clk_count[25] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.814      ;
+; 1.528 ; \shift:clk_count[7]  ; \shift:clk_count[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.814      ;
+; 1.529 ; \shift:clk_count[2]  ; \shift:clk_count[4]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.815      ;
+; 1.529 ; \shift:clk_count[25] ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.815      ;
+; 1.529 ; \shift:clk_count[11] ; \shift:clk_count[13] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.815      ;
+; 1.529 ; \shift:clk_count[27] ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.815      ;
+; 1.529 ; \shift:clk_count[9]  ; \shift:clk_count[11] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.815      ;
+; 1.529 ; \shift:clk_count[18] ; \shift:clk_count[20] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.815      ;
+; 1.529 ; \shift:clk_count[4]  ; \shift:clk_count[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.815      ;
+; 1.529 ; \shift:clk_count[20] ; \shift:clk_count[22] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.815      ;
+; 1.564 ; \shift:clk_count[24] ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 1.850      ;
++-------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'ps2c'                                                                ;
++--------+--------------+----------------+------------------+-------+------------+----------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target               ;
++--------+--------------+----------------+------------------+-------+------------+----------------------+
+; -1.469 ; 1.000        ; 2.469          ; Port Rate        ; ps2c  ; Rise       ; ps2c                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[0]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[0]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[10] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[10] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[11] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[11] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[12] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[12] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[13] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[13] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[14] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[14] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[15] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[15] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[16] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[16] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[17] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[17] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[18] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[18] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[19] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[19] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[1]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[1]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[20] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[20] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[21] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[21] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[22] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[22] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[23] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[23] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[24] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[24] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[25] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[25] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[26] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[26] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[27] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[27] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[28] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[28] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[29] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[29] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[2]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[2]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[30] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[30] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[3]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[3]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[4]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[4]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[5]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[5]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[6]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[6]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[7]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[7]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[8]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[8]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[9]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[9]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[0]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[0]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[10] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[10] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[1]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[1]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[2]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[2]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[3]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[3]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[4]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[4]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[5]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[5]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[6]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[6]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[7]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[7]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[8]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[8]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[9]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[9]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[10] ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[10] ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[2]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[2]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[3]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[3]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[4]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[4]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[5]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[5]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[6]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[6]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[7]  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[7]  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[8]  ;
++--------+--------------+----------------+------------------+-------+------------+----------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; ps2d      ; ps2c       ; 3.705 ; 3.705 ; Fall       ; ps2c            ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; ps2d      ; ps2c       ; -3.457 ; -3.457 ; Fall       ; ps2c            ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------------------------------------------------+
+; Clock to Output Times                                                    ;
++--------------+------------+-------+-------+------------+-----------------+
+; Data Port    ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++--------------+------------+-------+-------+------------+-----------------+
+; break        ; ps2c       ; 8.595 ; 8.595 ; Fall       ; ps2c            ;
+; data_ready   ; ps2c       ; 8.598 ; 8.598 ; Fall       ; ps2c            ;
+; key_code[*]  ; ps2c       ; 9.151 ; 9.151 ; Fall       ; ps2c            ;
+;  key_code[0] ; ps2c       ; 8.241 ; 8.241 ; Fall       ; ps2c            ;
+;  key_code[1] ; ps2c       ; 8.538 ; 8.538 ; Fall       ; ps2c            ;
+;  key_code[2] ; ps2c       ; 9.005 ; 9.005 ; Fall       ; ps2c            ;
+;  key_code[3] ; ps2c       ; 8.978 ; 8.978 ; Fall       ; ps2c            ;
+;  key_code[4] ; ps2c       ; 9.102 ; 9.102 ; Fall       ; ps2c            ;
+;  key_code[5] ; ps2c       ; 8.922 ; 8.922 ; Fall       ; ps2c            ;
+;  key_code[6] ; ps2c       ; 9.151 ; 9.151 ; Fall       ; ps2c            ;
+;  key_code[7] ; ps2c       ; 9.146 ; 9.146 ; Fall       ; ps2c            ;
++--------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                            ;
++--------------+------------+-------+-------+------------+-----------------+
+; Data Port    ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++--------------+------------+-------+-------+------------+-----------------+
+; break        ; ps2c       ; 8.595 ; 8.595 ; Fall       ; ps2c            ;
+; data_ready   ; ps2c       ; 8.598 ; 8.598 ; Fall       ; ps2c            ;
+; key_code[*]  ; ps2c       ; 8.241 ; 8.241 ; Fall       ; ps2c            ;
+;  key_code[0] ; ps2c       ; 8.241 ; 8.241 ; Fall       ; ps2c            ;
+;  key_code[1] ; ps2c       ; 8.538 ; 8.538 ; Fall       ; ps2c            ;
+;  key_code[2] ; ps2c       ; 9.005 ; 9.005 ; Fall       ; ps2c            ;
+;  key_code[3] ; ps2c       ; 8.978 ; 8.978 ; Fall       ; ps2c            ;
+;  key_code[4] ; ps2c       ; 9.102 ; 9.102 ; Fall       ; ps2c            ;
+;  key_code[5] ; ps2c       ; 8.922 ; 8.922 ; Fall       ; ps2c            ;
+;  key_code[6] ; ps2c       ; 9.151 ; 9.151 ; Fall       ; ps2c            ;
+;  key_code[7] ; ps2c       ; 9.146 ; 9.146 ; Fall       ; ps2c            ;
++--------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------+
+; Fast Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; ps2c  ; -0.840 ; -18.491       ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; ps2c  ; 0.215 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; ps2c  ; -1.222 ; -62.222               ;
++-------+--------+-----------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'ps2c'                                                                                                   ;
++--------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node            ; To Node              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+; -0.840 ; \shift:clk_count[1]  ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 1.000        ; 0.007      ; 1.879      ;
+; -0.805 ; \shift:clk_count[1]  ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 1.000        ; 0.007      ; 1.844      ;
+; -0.790 ; \shift:clk_count[25] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.821      ;
+; -0.790 ; \shift:clk_count[25] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.821      ;
+; -0.790 ; \shift:clk_count[25] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.821      ;
+; -0.790 ; \shift:clk_count[25] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.821      ;
+; -0.790 ; \shift:clk_count[25] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.821      ;
+; -0.790 ; \shift:clk_count[25] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.821      ;
+; -0.789 ; \shift:clk_count[0]  ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 1.000        ; 0.012      ; 1.833      ;
+; -0.780 ; \shift:clk_count[23] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.811      ;
+; -0.780 ; \shift:clk_count[23] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.811      ;
+; -0.780 ; \shift:clk_count[23] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.811      ;
+; -0.780 ; \shift:clk_count[23] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.811      ;
+; -0.780 ; \shift:clk_count[23] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.811      ;
+; -0.780 ; \shift:clk_count[23] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.811      ;
+; -0.770 ; \shift:clk_count[1]  ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 1.000        ; 0.007      ; 1.809      ;
+; -0.770 ; \shift:clk_count[26] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.801      ;
+; -0.770 ; \shift:clk_count[26] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.801      ;
+; -0.770 ; \shift:clk_count[26] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.801      ;
+; -0.770 ; \shift:clk_count[26] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.801      ;
+; -0.770 ; \shift:clk_count[26] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.801      ;
+; -0.770 ; \shift:clk_count[26] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.801      ;
+; -0.768 ; \shift:clk_count[3]  ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 1.000        ; 0.007      ; 1.807      ;
+; -0.754 ; \shift:clk_count[0]  ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 1.000        ; 0.012      ; 1.798      ;
+; -0.743 ; \shift:clk_count[20] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.774      ;
+; -0.743 ; \shift:clk_count[20] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.774      ;
+; -0.743 ; \shift:clk_count[20] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.774      ;
+; -0.743 ; \shift:clk_count[20] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.774      ;
+; -0.743 ; \shift:clk_count[20] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.774      ;
+; -0.743 ; \shift:clk_count[20] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.774      ;
+; -0.742 ; \shift:data_reg2[9]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.769      ;
+; -0.742 ; \shift:data_reg2[9]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.769      ;
+; -0.742 ; \shift:data_reg2[9]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.769      ;
+; -0.742 ; \shift:data_reg2[9]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.769      ;
+; -0.742 ; \shift:data_reg2[9]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.769      ;
+; -0.742 ; \shift:data_reg2[9]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.769      ;
+; -0.740 ; \shift:clk_count[1]  ; \shift:clk_count[16] ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.767      ;
+; -0.735 ; \shift:clk_count[1]  ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 1.000        ; 0.007      ; 1.774      ;
+; -0.734 ; \shift:clk_count[2]  ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 1.000        ; 0.012      ; 1.778      ;
+; -0.733 ; \shift:clk_count[3]  ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 1.000        ; 0.007      ; 1.772      ;
+; -0.719 ; \shift:clk_count[0]  ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 1.000        ; 0.012      ; 1.763      ;
+; -0.718 ; \shift:data_reg2[6]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.745      ;
+; -0.718 ; \shift:data_reg2[6]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.745      ;
+; -0.718 ; \shift:data_reg2[6]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.745      ;
+; -0.718 ; \shift:data_reg2[6]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.745      ;
+; -0.718 ; \shift:data_reg2[6]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.745      ;
+; -0.718 ; \shift:data_reg2[6]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.745      ;
+; -0.715 ; \shift:clk_count[25] ; key_code[5]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.004     ; 1.743      ;
+; -0.715 ; \shift:clk_count[25] ; key_code[6]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.004     ; 1.743      ;
+; -0.710 ; \shift:data_reg1[9]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.742      ;
+; -0.710 ; \shift:data_reg1[9]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.742      ;
+; -0.710 ; \shift:data_reg1[9]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.742      ;
+; -0.710 ; \shift:data_reg1[9]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.742      ;
+; -0.710 ; \shift:data_reg1[9]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.742      ;
+; -0.710 ; \shift:data_reg1[9]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.742      ;
+; -0.708 ; \shift:clk_count[1]  ; \shift:clk_count[15] ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.740      ;
+; -0.708 ; \shift:data_reg1[5]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.740      ;
+; -0.708 ; \shift:data_reg1[5]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.740      ;
+; -0.708 ; \shift:data_reg1[5]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.740      ;
+; -0.708 ; \shift:data_reg1[5]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.740      ;
+; -0.708 ; \shift:data_reg1[5]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.740      ;
+; -0.708 ; \shift:data_reg1[5]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.740      ;
+; -0.706 ; \shift:data_reg1[7]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.738      ;
+; -0.706 ; \shift:data_reg1[7]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.738      ;
+; -0.706 ; \shift:data_reg1[7]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.738      ;
+; -0.706 ; \shift:data_reg1[7]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.738      ;
+; -0.706 ; \shift:data_reg1[7]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.738      ;
+; -0.706 ; \shift:data_reg1[7]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.738      ;
+; -0.705 ; \shift:clk_count[23] ; key_code[5]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.004     ; 1.733      ;
+; -0.705 ; \shift:clk_count[23] ; key_code[6]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.004     ; 1.733      ;
+; -0.700 ; \shift:clk_count[1]  ; \shift:clk_count[26] ; ps2c         ; ps2c        ; 1.000        ; 0.007      ; 1.739      ;
+; -0.699 ; \shift:clk_count[2]  ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 1.000        ; 0.012      ; 1.743      ;
+; -0.698 ; \shift:clk_count[3]  ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 1.000        ; 0.007      ; 1.737      ;
+; -0.695 ; \shift:clk_count[26] ; key_code[5]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.004     ; 1.723      ;
+; -0.695 ; \shift:clk_count[26] ; key_code[6]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.004     ; 1.723      ;
+; -0.690 ; \shift:clk_count[12] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.011      ; 1.733      ;
+; -0.690 ; \shift:clk_count[12] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.011      ; 1.733      ;
+; -0.690 ; \shift:clk_count[12] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.011      ; 1.733      ;
+; -0.690 ; \shift:clk_count[12] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.011      ; 1.733      ;
+; -0.690 ; \shift:clk_count[12] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.011      ; 1.733      ;
+; -0.690 ; \shift:clk_count[12] ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.011      ; 1.733      ;
+; -0.689 ; \shift:clk_count[0]  ; \shift:clk_count[16] ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.721      ;
+; -0.684 ; \shift:clk_count[0]  ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 1.000        ; 0.012      ; 1.728      ;
+; -0.684 ; \shift:data_reg1[3]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.716      ;
+; -0.684 ; \shift:data_reg1[3]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.716      ;
+; -0.684 ; \shift:data_reg1[3]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.716      ;
+; -0.684 ; \shift:data_reg1[3]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.716      ;
+; -0.684 ; \shift:data_reg1[3]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.716      ;
+; -0.684 ; \shift:data_reg1[3]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; 0.000      ; 1.716      ;
+; -0.683 ; \shift:data_reg2[4]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.710      ;
+; -0.683 ; \shift:data_reg2[4]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.710      ;
+; -0.683 ; \shift:data_reg2[4]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.710      ;
+; -0.683 ; \shift:data_reg2[4]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.710      ;
+; -0.683 ; \shift:data_reg2[4]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.710      ;
+; -0.683 ; \shift:data_reg2[4]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.005     ; 1.710      ;
+; -0.682 ; \shift:clk_count[18] ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.713      ;
+; -0.682 ; \shift:clk_count[18] ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.713      ;
+; -0.682 ; \shift:clk_count[18] ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.713      ;
+; -0.682 ; \shift:clk_count[18] ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.713      ;
+; -0.682 ; \shift:clk_count[18] ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 1.000        ; -0.001     ; 1.713      ;
++--------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'ps2c'                                                                                                   ;
++-------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node            ; To Node              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; break~reg0           ; break~reg0           ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; data_ready~reg0      ; data_ready~reg0      ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.367      ;
+; 0.240 ; \shift:data_reg2[10] ; \shift:data_reg2[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.392      ;
+; 0.242 ; \shift:data_reg2[6]  ; \shift:data_reg2[5]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.394      ;
+; 0.243 ; \shift:clk_count[30] ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.395      ;
+; 0.243 ; \shift:data_reg1[10] ; \shift:data_reg1[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.395      ;
+; 0.245 ; \shift:data_reg1[3]  ; key_code[1]~reg0     ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.397      ;
+; 0.246 ; \shift:data_reg1[9]  ; \shift:data_reg1[8]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.398      ;
+; 0.246 ; \shift:data_reg1[8]  ; \shift:data_reg1[7]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.398      ;
+; 0.247 ; \shift:data_reg1[7]  ; \shift:data_reg1[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.399      ;
+; 0.247 ; \shift:data_reg1[9]  ; key_code[7]~reg0     ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.399      ;
+; 0.248 ; \shift:data_reg2[8]  ; \shift:data_reg2[7]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.400      ;
+; 0.249 ; \shift:data_reg1[3]  ; \shift:data_reg1[2]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.401      ;
+; 0.250 ; \shift:data_reg2[9]  ; \shift:data_reg2[8]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.402      ;
+; 0.252 ; \shift:data_reg1[2]  ; key_code[0]~reg0     ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.404      ;
+; 0.253 ; \shift:data_reg2[5]  ; \shift:data_reg2[4]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.405      ;
+; 0.254 ; \shift:data_reg1[2]  ; \shift:data_reg1[1]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.406      ;
+; 0.327 ; \shift:data_reg2[4]  ; \shift:data_reg2[3]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.479      ;
+; 0.328 ; \shift:data_reg1[4]  ; key_code[2]~reg0     ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.480      ;
+; 0.329 ; \shift:data_reg1[4]  ; \shift:data_reg1[3]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.481      ;
+; 0.329 ; \shift:data_reg1[0]  ; \shift:data_reg2[10] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.481      ;
+; 0.329 ; \shift:data_reg1[7]  ; key_code[5]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.003     ; 0.478      ;
+; 0.332 ; \shift:data_reg2[7]  ; \shift:data_reg2[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.484      ;
+; 0.334 ; \shift:data_reg1[6]  ; \shift:data_reg1[5]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.486      ;
+; 0.335 ; \shift:data_reg1[5]  ; key_code[3]~reg0     ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.487      ;
+; 0.339 ; \shift:data_reg1[5]  ; \shift:data_reg1[4]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.491      ;
+; 0.339 ; \shift:data_reg1[6]  ; key_code[4]~reg0     ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.491      ;
+; 0.356 ; \shift:clk_count[6]  ; \shift:clk_count[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.508      ;
+; 0.358 ; \shift:clk_count[24] ; \shift:clk_count[24] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.510      ;
+; 0.358 ; \shift:clk_count[26] ; \shift:clk_count[26] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.510      ;
+; 0.360 ; \shift:clk_count[10] ; \shift:clk_count[10] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.512      ;
+; 0.360 ; \shift:clk_count[8]  ; \shift:clk_count[8]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.512      ;
+; 0.360 ; \shift:clk_count[17] ; \shift:clk_count[17] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.512      ;
+; 0.361 ; \shift:clk_count[12] ; \shift:clk_count[12] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; \shift:clk_count[13] ; \shift:clk_count[13] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; \shift:clk_count[14] ; \shift:clk_count[14] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; \shift:clk_count[19] ; \shift:clk_count[19] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; \shift:clk_count[22] ; \shift:clk_count[22] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; \shift:clk_count[28] ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; \shift:clk_count[29] ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.513      ;
+; 0.371 ; \shift:clk_count[9]  ; \shift:clk_count[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; \shift:clk_count[7]  ; \shift:clk_count[7]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; \shift:clk_count[2]  ; \shift:clk_count[2]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; \shift:clk_count[18] ; \shift:clk_count[18] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; \shift:clk_count[23] ; \shift:clk_count[23] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; \shift:clk_count[25] ; \shift:clk_count[25] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.523      ;
+; 0.372 ; \shift:clk_count[4]  ; \shift:clk_count[4]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.524      ;
+; 0.372 ; \shift:clk_count[5]  ; \shift:clk_count[5]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.524      ;
+; 0.372 ; \shift:clk_count[11] ; \shift:clk_count[11] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.524      ;
+; 0.372 ; \shift:clk_count[20] ; \shift:clk_count[20] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.524      ;
+; 0.372 ; \shift:clk_count[21] ; \shift:clk_count[21] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.524      ;
+; 0.372 ; \shift:clk_count[27] ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.524      ;
+; 0.405 ; \shift:data_reg2[3]  ; \shift:data_reg2[2]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.557      ;
+; 0.409 ; \shift:data_reg1[8]  ; key_code[6]~reg0     ; ps2c         ; ps2c        ; 0.000        ; -0.003     ; 0.558      ;
+; 0.435 ; \shift:data_reg1[1]  ; \shift:data_reg1[0]  ; ps2c         ; ps2c        ; 0.000        ; 0.005      ; 0.592      ;
+; 0.496 ; \shift:clk_count[24] ; \shift:clk_count[25] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.648      ;
+; 0.496 ; \shift:clk_count[26] ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.648      ;
+; 0.498 ; \shift:clk_count[8]  ; \shift:clk_count[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.650      ;
+; 0.498 ; \shift:clk_count[17] ; \shift:clk_count[18] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.650      ;
+; 0.498 ; \shift:clk_count[10] ; \shift:clk_count[11] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.650      ;
+; 0.499 ; \shift:clk_count[29] ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.651      ;
+; 0.499 ; \shift:clk_count[12] ; \shift:clk_count[13] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.651      ;
+; 0.499 ; \shift:clk_count[13] ; \shift:clk_count[14] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.651      ;
+; 0.499 ; \shift:clk_count[28] ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.651      ;
+; 0.499 ; \shift:clk_count[19] ; \shift:clk_count[20] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.651      ;
+; 0.511 ; \shift:clk_count[23] ; \shift:clk_count[24] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.663      ;
+; 0.511 ; \shift:clk_count[25] ; \shift:clk_count[26] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.663      ;
+; 0.511 ; \shift:clk_count[9]  ; \shift:clk_count[10] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.663      ;
+; 0.511 ; \shift:clk_count[7]  ; \shift:clk_count[8]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.663      ;
+; 0.511 ; \shift:clk_count[18] ; \shift:clk_count[19] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.663      ;
+; 0.512 ; \shift:clk_count[5]  ; \shift:clk_count[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.664      ;
+; 0.512 ; \shift:clk_count[11] ; \shift:clk_count[12] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.664      ;
+; 0.512 ; \shift:clk_count[21] ; \shift:clk_count[22] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.664      ;
+; 0.512 ; \shift:clk_count[27] ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.664      ;
+; 0.512 ; \shift:clk_count[4]  ; \shift:clk_count[5]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.664      ;
+; 0.512 ; \shift:clk_count[20] ; \shift:clk_count[21] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.664      ;
+; 0.531 ; \shift:clk_count[0]  ; \shift:clk_count[2]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.683      ;
+; 0.531 ; \shift:clk_count[24] ; \shift:clk_count[26] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.683      ;
+; 0.531 ; \shift:clk_count[26] ; \shift:clk_count[28] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.683      ;
+; 0.533 ; \shift:clk_count[8]  ; \shift:clk_count[10] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.685      ;
+; 0.533 ; \shift:clk_count[17] ; \shift:clk_count[19] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.685      ;
+; 0.533 ; \shift:clk_count[10] ; \shift:clk_count[12] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.685      ;
+; 0.534 ; \shift:clk_count[28] ; \shift:clk_count[30] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.686      ;
+; 0.534 ; \shift:clk_count[12] ; \shift:clk_count[14] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.686      ;
+; 0.534 ; \shift:clk_count[19] ; \shift:clk_count[21] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.686      ;
+; 0.544 ; \shift:clk_count[0]  ; \shift:clk_count[1]  ; ps2c         ; ps2c        ; 0.000        ; 0.005      ; 0.701      ;
+; 0.546 ; \shift:clk_count[2]  ; \shift:clk_count[4]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.698      ;
+; 0.546 ; \shift:clk_count[23] ; \shift:clk_count[25] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.698      ;
+; 0.546 ; \shift:clk_count[25] ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.698      ;
+; 0.546 ; \shift:clk_count[7]  ; \shift:clk_count[9]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.698      ;
+; 0.546 ; \shift:clk_count[9]  ; \shift:clk_count[11] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.698      ;
+; 0.546 ; \shift:clk_count[18] ; \shift:clk_count[20] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.698      ;
+; 0.547 ; \shift:clk_count[11] ; \shift:clk_count[13] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.699      ;
+; 0.547 ; \shift:clk_count[27] ; \shift:clk_count[29] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.699      ;
+; 0.547 ; \shift:clk_count[4]  ; \shift:clk_count[6]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.699      ;
+; 0.547 ; \shift:clk_count[20] ; \shift:clk_count[22] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.699      ;
+; 0.549 ; \shift:clk_count[6]  ; \shift:clk_count[7]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.701      ;
+; 0.553 ; \shift:clk_count[1]  ; \shift:clk_count[1]  ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.705      ;
+; 0.554 ; \shift:clk_count[22] ; \shift:clk_count[23] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.706      ;
+; 0.566 ; \shift:clk_count[24] ; \shift:clk_count[27] ; ps2c         ; ps2c        ; 0.000        ; 0.000      ; 0.718      ;
++-------+----------------------+----------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'ps2c'                                                                ;
++--------+--------------+----------------+------------------+-------+------------+----------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target               ;
++--------+--------------+----------------+------------------+-------+------------+----------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; ps2c  ; Rise       ; ps2c                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[0]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[0]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[10] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[10] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[11] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[11] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[12] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[12] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[13] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[13] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[14] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[14] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[15] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[15] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[16] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[16] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[17] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[17] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[18] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[18] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[19] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[19] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[1]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[1]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[20] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[20] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[21] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[21] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[22] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[22] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[23] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[23] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[24] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[24] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[25] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[25] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[26] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[26] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[27] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[27] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[28] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[28] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[29] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[29] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[30] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[30] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:clk_count[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:clk_count[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[0]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[0]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[10] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[10] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[1]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[1]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg1[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg1[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[10] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[10] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; ps2c  ; Fall       ; \shift:data_reg2[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; ps2c  ; Fall       ; \shift:data_reg2[8]  ;
++--------+--------------+----------------+------------------+-------+------------+----------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; ps2d      ; ps2c       ; 2.065 ; 2.065 ; Fall       ; ps2c            ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; ps2d      ; ps2c       ; -1.945 ; -1.945 ; Fall       ; ps2c            ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------------------------------------------------+
+; Clock to Output Times                                                    ;
++--------------+------------+-------+-------+------------+-----------------+
+; Data Port    ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++--------------+------------+-------+-------+------------+-----------------+
+; break        ; ps2c       ; 4.023 ; 4.023 ; Fall       ; ps2c            ;
+; data_ready   ; ps2c       ; 4.028 ; 4.028 ; Fall       ; ps2c            ;
+; key_code[*]  ; ps2c       ; 4.297 ; 4.297 ; Fall       ; ps2c            ;
+;  key_code[0] ; ps2c       ; 3.869 ; 3.869 ; Fall       ; ps2c            ;
+;  key_code[1] ; ps2c       ; 3.973 ; 3.973 ; Fall       ; ps2c            ;
+;  key_code[2] ; ps2c       ; 4.190 ; 4.190 ; Fall       ; ps2c            ;
+;  key_code[3] ; ps2c       ; 4.184 ; 4.184 ; Fall       ; ps2c            ;
+;  key_code[4] ; ps2c       ; 4.265 ; 4.265 ; Fall       ; ps2c            ;
+;  key_code[5] ; ps2c       ; 4.146 ; 4.146 ; Fall       ; ps2c            ;
+;  key_code[6] ; ps2c       ; 4.287 ; 4.287 ; Fall       ; ps2c            ;
+;  key_code[7] ; ps2c       ; 4.297 ; 4.297 ; Fall       ; ps2c            ;
++--------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                            ;
++--------------+------------+-------+-------+------------+-----------------+
+; Data Port    ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++--------------+------------+-------+-------+------------+-----------------+
+; break        ; ps2c       ; 4.023 ; 4.023 ; Fall       ; ps2c            ;
+; data_ready   ; ps2c       ; 4.028 ; 4.028 ; Fall       ; ps2c            ;
+; key_code[*]  ; ps2c       ; 3.869 ; 3.869 ; Fall       ; ps2c            ;
+;  key_code[0] ; ps2c       ; 3.869 ; 3.869 ; Fall       ; ps2c            ;
+;  key_code[1] ; ps2c       ; 3.973 ; 3.973 ; Fall       ; ps2c            ;
+;  key_code[2] ; ps2c       ; 4.190 ; 4.190 ; Fall       ; ps2c            ;
+;  key_code[3] ; ps2c       ; 4.184 ; 4.184 ; Fall       ; ps2c            ;
+;  key_code[4] ; ps2c       ; 4.265 ; 4.265 ; Fall       ; ps2c            ;
+;  key_code[5] ; ps2c       ; 4.146 ; 4.146 ; Fall       ; ps2c            ;
+;  key_code[6] ; ps2c       ; 4.287 ; 4.287 ; Fall       ; ps2c            ;
+;  key_code[7] ; ps2c       ; 4.297 ; 4.297 ; Fall       ; ps2c            ;
++--------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                            ;
++------------------+----------+-------+----------+---------+---------------------+
+; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+----------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -3.550   ; 0.215 ; N/A      ; N/A     ; -1.469              ;
+;  ps2c            ; -3.550   ; 0.215 ; N/A      ; N/A     ; -1.469              ;
+; Design-wide TNS  ; -106.31  ; 0.0   ; 0.0      ; 0.0     ; -76.011             ;
+;  ps2c            ; -106.310 ; 0.000 ; N/A      ; N/A     ; -76.011             ;
++------------------+----------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; ps2d      ; ps2c       ; 3.705 ; 3.705 ; Fall       ; ps2c            ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; ps2d      ; ps2c       ; -1.945 ; -1.945 ; Fall       ; ps2c            ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------------------------------------------------+
+; Clock to Output Times                                                    ;
++--------------+------------+-------+-------+------------+-----------------+
+; Data Port    ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++--------------+------------+-------+-------+------------+-----------------+
+; break        ; ps2c       ; 8.595 ; 8.595 ; Fall       ; ps2c            ;
+; data_ready   ; ps2c       ; 8.598 ; 8.598 ; Fall       ; ps2c            ;
+; key_code[*]  ; ps2c       ; 9.151 ; 9.151 ; Fall       ; ps2c            ;
+;  key_code[0] ; ps2c       ; 8.241 ; 8.241 ; Fall       ; ps2c            ;
+;  key_code[1] ; ps2c       ; 8.538 ; 8.538 ; Fall       ; ps2c            ;
+;  key_code[2] ; ps2c       ; 9.005 ; 9.005 ; Fall       ; ps2c            ;
+;  key_code[3] ; ps2c       ; 8.978 ; 8.978 ; Fall       ; ps2c            ;
+;  key_code[4] ; ps2c       ; 9.102 ; 9.102 ; Fall       ; ps2c            ;
+;  key_code[5] ; ps2c       ; 8.922 ; 8.922 ; Fall       ; ps2c            ;
+;  key_code[6] ; ps2c       ; 9.151 ; 9.151 ; Fall       ; ps2c            ;
+;  key_code[7] ; ps2c       ; 9.146 ; 9.146 ; Fall       ; ps2c            ;
++--------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                            ;
++--------------+------------+-------+-------+------------+-----------------+
+; Data Port    ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++--------------+------------+-------+-------+------------+-----------------+
+; break        ; ps2c       ; 4.023 ; 4.023 ; Fall       ; ps2c            ;
+; data_ready   ; ps2c       ; 4.028 ; 4.028 ; Fall       ; ps2c            ;
+; key_code[*]  ; ps2c       ; 3.869 ; 3.869 ; Fall       ; ps2c            ;
+;  key_code[0] ; ps2c       ; 3.869 ; 3.869 ; Fall       ; ps2c            ;
+;  key_code[1] ; ps2c       ; 3.973 ; 3.973 ; Fall       ; ps2c            ;
+;  key_code[2] ; ps2c       ; 4.190 ; 4.190 ; Fall       ; ps2c            ;
+;  key_code[3] ; ps2c       ; 4.184 ; 4.184 ; Fall       ; ps2c            ;
+;  key_code[4] ; ps2c       ; 4.265 ; 4.265 ; Fall       ; ps2c            ;
+;  key_code[5] ; ps2c       ; 4.146 ; 4.146 ; Fall       ; ps2c            ;
+;  key_code[6] ; ps2c       ; 4.287 ; 4.287 ; Fall       ; ps2c            ;
+;  key_code[7] ; ps2c       ; 4.297 ; 4.297 ; Fall       ; ps2c            ;
++--------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; ps2c       ; ps2c     ; 0        ; 0        ; 0        ; 1089     ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; ps2c       ; ps2c     ; 0        ; 0        ; 0        ; 1089     ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 2     ; 2    ;
+; Unconstrained Input Port Paths  ; 62    ; 62   ;
+; Unconstrained Output Ports      ; 10    ; 10   ;
+; Unconstrained Output Port Paths ; 10    ; 10   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+    Info: Processing started: Tue Sep 24 09:36:08 2024
+Info: Command: quartus_sta Lab5 -c ps2_keyboard
+Info: qsta_default_script.tcl version: #1
+Info (11104): Parallel Compilation has detected 20 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 12 of the 12 physical processors detected instead.
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'ps2_keyboard.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name ps2c ps2c
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -3.550
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.550      -106.310 ps2c 
+Info (332146): Worst-case hold slack is 0.445
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.445         0.000 ps2c 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.469
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.469       -76.011 ps2c 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.840
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.840       -18.491 ps2c 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 ps2c 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222       -62.222 ps2c 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 4576 megabytes
+    Info: Processing ended: Tue Sep 24 09:36:10 2024
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:00
+
+
